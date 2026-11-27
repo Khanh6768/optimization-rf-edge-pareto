@@ -1,0 +1,130 @@
+{
+  "hardware": {
+    "python": "3.10.16",
+    "os": "Linux",
+    "processor": "x86_64 CPU"
+  },
+  "dataset": {
+    "name": "UCI Breast Cancer Wisconsin (Diagnostic)",
+    "samples": 569,
+    "features": 30,
+    "split": {
+      "train": 341,
+      "val": 114,
+      "test": 114
+    }
+  },
+  "budget_per_seed": 40,
+  "seeds": [
+    10,
+    20,
+    30,
+    40,
+    50
+  ],
+  "edge_constraints": {
+    "max_nodes": 500,
+    "min_val_f1": 0.95
+  },
+  "baseline_val": {
+    "val_acc": 0.956140350877193,
+    "val_f1": 0.965034965034965,
+    "total_nodes": 2716,
+    "train_time_ms": 287.61616499999934,
+    "infer_time_ms": 9.221868899999919
+  },
+  "method_comparison": [
+    {
+      "method": "RandomSearch",
+      "best_f1_mean": 0.965034965034965,
+      "best_f1_std": 0.0,
+      "hv_mean": 0.11273650087083127,
+      "hv_std": 0.0004878156277270192,
+      "edge_f1_mean": 0.961013986013986,
+      "edge_nodes_mean": 166.2,
+      "search_time_s_mean": 6.113421331999996,
+      "feasible_rate": 0.405
+    },
+    {
+      "method": "ParetoGA",
+      "best_f1_mean": 0.9665817187959581,
+      "best_f1_std": 0.0026686118756056236,
+      "hv_mean": 0.11448244133719773,
+      "hv_std": 0.0022380380901029892,
+      "edge_f1_mean": 0.9652225146198525,
+      "edge_nodes_mean": 153.2,
+      "search_time_s_mean": 3.3935805867999833,
+      "feasible_rate": 0.645
+    }
+  ],
+  "selected_edge_params": {
+    "n_estimators": 5,
+    "max_depth": 3,
+    "min_samples_split": 15,
+    "min_samples_leaf": 8,
+    "max_features": "log2"
+  },
+  "selected_server_params": {
+    "n_estimators": 40,
+    "max_depth": 20,
+    "min_samples_split": 4,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt"
+  },
+  "final_test_results": {
+    "baseline": {
+      "test_acc": 0.956140350877193,
+      "test_f1": 0.9655172413793104,
+      "test_precision": 0.958904109589041,
+      "test_recall": 0.9722222222222222,
+      "total_nodes": 3556,
+      "infer_time_ms": 8.197704479999857,
+      "cm": [
+        [
+          39,
+          3
+        ],
+        [
+          2,
+          70
+        ]
+      ]
+    },
+    "selected_edge": {
+      "test_acc": 0.956140350877193,
+      "test_f1": 0.9664429530201343,
+      "test_precision": 0.935064935064935,
+      "test_recall": 1.0,
+      "total_nodes": 59,
+      "infer_time_ms": 0.6402843799997981,
+      "cm": [
+        [
+          37,
+          5
+        ],
+        [
+          0,
+          72
+        ]
+      ]
+    },
+    "selected_server": {
+      "test_acc": 0.956140350877193,
+      "test_f1": 0.9655172413793104,
+      "test_precision": 0.958904109589041,
+      "test_recall": 0.9722222222222222,
+      "total_nodes": 1250,
+      "infer_time_ms": 2.9493900199997825,
+      "cm": [
+        [
+          39,
+          3
+        ],
+        [
+          2,
+          70
+        ]
+      ]
+    }
+  }
+}
